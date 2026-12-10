@@ -118,6 +118,7 @@ Since the engine will only operate at the constant operating point, it will decr
 
 The engine block takes the operating point to enable the correct operating mode calculation and output the respective torque and speed from the block.
 
+
 *Fig. 3.B.3 Engine Op Mode Calculation Selection*
 
 The engine contains 4 modes that it can operate in, which are calculated in this block, assigned and output above. The modes implemented are:
