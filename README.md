@@ -422,6 +422,7 @@ Test 1 uses the CD-CS Controller with a CD threshold at 35 and CD threshold of 2
 | 7 | -1.0113 | -0.0809 | 5.4563 | 1.2387 | 1.2463 | 9.7376 |
 
 The tests above were performed with a clock period of 2. Since the clock block in Simulink is high for the first half of the period, the prediction calculations are triggered every other second, and the prediction horizon is 1 second, the prediction inputs and predictions persist for that time period. If the period is decreased this could further increase the frequency of the engine turn on/off. There is a clear tradeoff between fuel consumption and SOC tracking in the test results as turning off the engine results in lower fuel consumption but worse SOC tracking.
+
 <div align="center">
 <img width="1130" height="746" alt="test 8_soc" src="https://github.com/user-attachments/assets/43470572-c372-41ea-bd89-9f5fd1e19c5f" />
     
@@ -447,6 +448,7 @@ The tests above were performed with a clock period of 2. Since the clock block i
 
 *Fig. 5.A.22 Test 11, MPC α1 = 2000 and α2 = 0.0 with period = 10*
 </div>
+
 **Table 5.A.2 Test Results of MPC Controller with Periods 1 and 10**
 
 | Test | Net Energy Use (kWh) | Cranking Energy Consumed (kWh) | Engine Energy Generated (kWh) | Fuel Consumption (L/100km) | Fuel Consumption Corrected (L/100km) | RMSE SOC |
