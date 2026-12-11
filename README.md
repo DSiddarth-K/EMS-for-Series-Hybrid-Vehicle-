@@ -109,22 +109,30 @@ The torque and speed of the engine are fed into the generator. The generator has
 The chosen optimal point operating point of the engine is 1700 RPM at 100 Nm. This value is based off the diesel engine fuel consumption rate contour plot presented in [1]. The diesel engine was chosen for this purpose as, they are far more fuel efficient compared to gasoline engines, resulting in better fuel economy [1].
 <div align="center">
     <img width="1141" height="746" alt="Figure_1" src="https://github.com/user-attachments/assets/e4c65def-c625-4078-bc3f-37b8d43e603a"/>
+    
 *Fig. 3.B.1 Engine fuel consumption rate map in (g/Kwh)*
+
     
 </div>
 <div align="center">
     <img width="1141" height="746" alt="maxtorque" src="https://github.com/user-attachments/assets/6a5927ec-01ca-4c1f-89df-c8e03bd55f88"/>
+    
 *Fig. 3.B.2 Max Engine Torque Plot of Diesel Engine*
+
 
 </div>
 <div align="center">
     <img width="1142" height="746" alt="Figure_2" src="https://github.com/user-attachments/assets/d7ea3b0f-7cc6-47b9-a34a-fe01a8c7c082"/>
+    
 *Fig. 3.B.3 Generator and Inverter Efficiency map*
+
     
 </div>
 <div align="center">
     <img width="1126" height="746" alt="untitled1" src="https://github.com/user-attachments/assets/3dbdf401-59ab-4c60-8527-9782270ee4fb"/>
+    
 *Fig. 3.B.4 Motor and Generator Max Torque*
+
     
 </div>
 
@@ -137,6 +145,7 @@ The engine block takes the operating point to enable the correct operating mode 
     <img width="242" height="162" alt="image" src="https://github.com/user-attachments/assets/7b314c09-ff67-4f83-997f-a716251589ee" />
 
 *Fig. 3.B.3 Engine Op Mode Calculation Selection*
+
 </div>
 The engine contains 4 modes that it can operate in, which are calculated in this block, assigned and output above. The modes implemented are:
 
@@ -287,8 +296,10 @@ where x is the off, on or idle engine mode and α1 and α2 are cost function wei
 
 <div align="center">
 <img width="1130" height="746" alt="nocontroller" src="https://github.com/user-attachments/assets/e76906ff-a805-4583-8564-93a98ebd135d" />
-*Fig. 4.A.1 SOC without hybrid engine*
     
+*Fig. 4.A.1 SOC without hybrid engine*
+
+
 </div>
 As expected, when the hybrid engine does not turn on, the SOC is not managed well, leading to the battery depleting to dangerously low levels.
 
@@ -296,8 +307,10 @@ As expected, when the hybrid engine does not turn on, the SOC is not managed wel
 
 <div align="center">
 <img width="1130" height="746" alt="rule based" src="https://github.com/user-attachments/assets/7b63674c-d2fd-4b60-b665-d831e02c49e1" />
-*Fig. 4.B.1 Rule Based Control of SOC with 61 and 59 CD-CS Thresholds*
     
+*Fig. 4.B.1 Rule Based Control of SOC with 61 and 59 CD-CS Thresholds*
+
+
 </div>
 With a rule-based controller, the SOC is managed between the band described by the CD-CS thresholds, which verifies the functionality of the controller.
 
@@ -305,15 +318,19 @@ With a rule-based controller, the SOC is managed between the band described by t
 
 <div align="center">
 <img width="1130" height="746" alt="mpc" src="https://github.com/user-attachments/assets/a0d68521-75e5-4247-abf8-2015cda1c977" />
+
 *Fig. 4.C.1 MPC Control of SOC reference of 60, α1 = 1 and α2 = 0*
+
     
 </div>
 With the MPC controller, the SOC is managed very well, closely to the reference.
 
 <div align="center">
 <img width="1153" height="746" alt="enginespeedmpc" src="https://github.com/user-attachments/assets/2d1facd5-6d1c-4e46-8132-b1719155e8f8" />
+
 *Fig. 4.C.2 Engine Speed of MPC Controlled Engine*
-    
+
+
 </div>
 
 This shows the engine being turned on, off and idled based on the MPC controller. These simulations confirm the hybrid engine and controllers are working as expected. The study will be performed with the SOC starting at the reference level, so less SOC correction will be required. Different parameters will be tested to compare the effect on the SOC error and fuel consumption.
@@ -323,54 +340,72 @@ This shows the engine being turned on, off and idled based on the MPC controller
 The chosen reference value for SOC will be 30 to replicate a practical vehicle operation that is using the battery before turning on the engine.
 <div align="center">
 <img width="1130" height="746" alt="Test1_3525" src="https://github.com/user-attachments/assets/92edf8aa-6ad5-47bc-82c9-28ced312a2e4" />
+    
 *Fig. 5.A.1 Test 1, CD-CS Threshold 35,25*
+
     
 </div>
 <div align="center">
 <img width="1153" height="746" alt="Test1_3525_engspd" src="https://github.com/user-attachments/assets/a9f78ea9-93bd-4ff5-8ac1-f03a3e824ec7" />
+    
 *Fig. 5.A.2 Test 1, Engine Speed*
+
     
 </div>
 <div align="center">
 <img width="1130" height="746" alt="test1_3129" src="https://github.com/user-attachments/assets/0a8f0d0a-eae3-4c14-9501-0296f786ee88" />
+    
 *Fig. 5.A.3 Test 2, CD-CS Threshold 31,29*
+
     
 </div>
 <div align="center">
 <img width="1153" height="746" alt="test1_3129_engspd" src="https://github.com/user-attachments/assets/83bca4a3-4626-48d1-aef5-316884eae96f" />
+    
 *Fig. 5.A.4 Test 2, Engine Speed*
+
     
 </div>
 Test 1 uses the CD-CS Controller with a CD threshold at 35 and CD threshold of 25. The engine fires only three times but is on for longer to charge the SOC up by 10%. Test 2 uses the same controller but with a narrower band at CD threshold of 31 and a CS threshold of 29. The narrower band results in the engine firing more often for shorter periods.
 <div align="center">
 <img width="1130" height="746" alt="Test3_engspeed_2000_0000" src="https://github.com/user-attachments/assets/661a62f4-f439-4e55-b6fd-301701486cf6" />
+    
 *Fig. 5.A.5 Test 3, MPC α1 = 2000 and α2 = 0*
     
 <img width="1153" height="746" alt="Test3_SOC_2000_0005" src="https://github.com/user-attachments/assets/07d35219-9055-4a01-b989-92d97c615f34" />
+
 *Fig. 5.A.6 Test 3, Engine Speed*
 
 <img width="1130" height="746" alt="test4_soc" src="https://github.com/user-attachments/assets/7f5d7cfb-9dea-4312-a5a2-a9a330b24c61" />
+
 *Fig. 5.A.7 Test 4, MPC α1 = 2000 and α2 = 0.05*
 
 <img width="1153" height="746" alt="test8_engspeed" src="https://github.com/user-attachments/assets/096e57d3-c28d-40f6-9562-ba4ee91cc4c8" />
+
 *Fig. 5.A.8 Test 4, MPC α1 = 2000 and α2 = 0.05*
 
 <img width="1130" height="746" alt="test9_soc" src="https://github.com/user-attachments/assets/d5e6d2ac-42f9-4802-beb9-79b152f40917" />
+
 *Fig. 5.A.9 Test 5, MPC α1 = 2000 and α2 = 0.005*
 
 <img width="1153" height="746" alt="test5_endspeed" src="https://github.com/user-attachments/assets/4cd09c86-2bc0-4c56-b7d7-b325eca7706d" />
+
 *Fig. 5.A.10 Test 5, MPC α1 = 2000 and α2 = 0.005*
 
 <img width="1130" height="746" alt="test6_soc" src="https://github.com/user-attachments/assets/9a83ba11-d6eb-4e62-b8a1-c7cab85ccba7" />
+
 *Fig. 5.A.11 Test 6, MPC α1 = 2000 and α2 = 5e-8*
 
 <img width="1153" height="746" alt="test6_engspeed" src="https://github.com/user-attachments/assets/a3a6ba15-5114-46c9-b04a-65cc960735b9" />
+
 *Fig. 5.A.12 Test 6, MPC α1 = 2000 and α2 = 5e-8*
 
 <img width="1130" height="746" alt="test7_soc" src="https://github.com/user-attachments/assets/cdc74b6a-2f78-4f42-9653-3b0108096b50" />
+
 *Fig. 5.A.13 Test 7, MPC α1 = 4000 and α2 = 0.02*
 
 <img width="1153" height="746" alt="test7_engspd" src="https://github.com/user-attachments/assets/a47040ac-fb69-49dd-830f-a5bdaa124042" />
+
 *Fig. 5.A.14 Test 7, MPC α1 = 2000 and α2 = 0.02*
 </div>
 
