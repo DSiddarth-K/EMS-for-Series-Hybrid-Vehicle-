@@ -109,8 +109,9 @@ The torque and speed of the engine are fed into the generator. The generator has
 The chosen optimal point operating point of the engine is 1700 RPM at 100 Nm. This value is based off the diesel engine fuel consumption rate contour plot presented in [1]. The diesel engine was chosen for this purpose as, they are far more fuel efficient compared to gasoline engines, resulting in better fuel economy [1].
 <div align="center">
     <img width="1141" height="746" alt="Figure_1" src="https://github.com/user-attachments/assets/e4c65def-c625-4078-bc3f-37b8d43e603a"/>
-    
+
     *Fig. 3.B.1 Engine fuel consumption rate map in (g/Kwh)*
+    
 </div>
 <div align="center">
     <img width="1141" height="746" alt="maxtorque" src="https://github.com/user-attachments/assets/6a5927ec-01ca-4c1f-89df-c8e03bd55f88"/>
