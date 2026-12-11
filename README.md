@@ -45,8 +45,8 @@ The vehicle model used for this study is based on a model of the 2015 chevy spar
 
 The measured data compared to the logged data of the vehicle tests showed the following error in energy consumption:
 <div align="center">
+    
 **Table 3.A.1. Assignment 1 Results**
-
 | Drive Cycle | % Difference in Energy Use |
 |---|---:|
 | 61508010 | -0.87179 |
@@ -58,7 +58,6 @@ This shows that the vehicle model sufficiently simulates closely to the vehicle 
 <div align="center">
     
 **Table 3.A.2. Vehicle Parameters**
-
 | Parameter | Value | Unit | Source |
 |---|---:|---|---|
 | g | 9.18 | m/s2 | - |
@@ -85,8 +84,8 @@ This shows that the vehicle model sufficiently simulates closely to the vehicle 
 The hybrid engine model used in this study was added to the plant, by taking speed from the vehicle plant, the operating mode from the control input and predetermined operating points as inputs. The engine plant outputs the engine speed, engine torque and the engine data bus.
 
 <div align="center">
+    
 **Table 3.B.1. Engine Parameters**
-
 | Parameter | Value | Unit | Source |
 |---|---:|---|---|
 | Engine Power | 85 | Kwh | [1] |
@@ -107,7 +106,8 @@ The hybrid engine model used in this study was added to the plant, by taking spe
 The torque and speed of the engine are fed into the generator. The generator has the engine operating points and the battery voltage as inputs. Using the same motor plant as the main traction motor, a current is calculated, and the generator bus signal is also created. The current from the generator is subtracted from the total current leaving the battery, this is because the current from the generator is entering the battery unlike the current drawn from the traction motor and the electrical accessory which draw power from the battery and are added to the block.
 
 The chosen optimal point operating point of the engine is 1700 RPM at 100 Nm. This value is based off the diesel engine fuel consumption rate contour plot presented in [1]. The diesel engine was chosen for this purpose as, they are far more fuel efficient compared to gasoline engines, resulting in better fuel economy [1].
-<div align="center"><img width="430" height="281" alt="image" src="https://github.com/user-attachments/assets/7b83e1ca-76b5-457b-beeb-a689c3018297"/></div>
+<div align="center"><img width="430" height="281" alt="image" src="https://github.com/user-attachments/assets/38d71c9e-3ae8-4a4e-a967-a191e294a417" />
+</div>
 *Fig. 3.B.1 Engine fuel consumption rate map in (g/Kwh)*
 <div align="center"><img width="289" height="189" alt="image" src="https://github.com/user-attachments/assets/6e0ba7c5-3709-4582-acfa-717818199920" /></div>
 *Fig. 3.B.2 Max Engine Torque Plot of Diesel Engine*
