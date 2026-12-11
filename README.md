@@ -107,25 +107,26 @@ The hybrid engine model used in this study was added to the plant, by taking spe
 The torque and speed of the engine are fed into the generator. The generator has the engine operating points and the battery voltage as inputs. Using the same motor plant as the main traction motor, a current is calculated, and the generator bus signal is also created. The current from the generator is subtracted from the total current leaving the battery, this is because the current from the generator is entering the battery unlike the current drawn from the traction motor and the electrical accessory which draw power from the battery and are added to the block.
 
 The chosen optimal point operating point of the engine is 1700 RPM at 100 Nm. This value is based off the diesel engine fuel consumption rate contour plot presented in [1]. The diesel engine was chosen for this purpose as, they are far more fuel efficient compared to gasoline engines, resulting in better fuel economy [1].
+
 <div align="center">
-    <img width="1141" height="746" alt="Figure_1" src="https://github.com/user-attachments/assets/e4c65def-c625-4078-bc3f-37b8d43e603a"/>
+<table>
+    <tr>
+    <td>
+        <img width="1141" height="746" alt="Figure_1" src="https://github.com/user-attachments/assets/e4c65def-c625-4078-bc3f-37b8d43e603a"/>
     
 *Fig. 3.B.1 Engine fuel consumption rate map in (g/Kwh)*
 
-    
-</div>
-<div align="center">
-    <img width="1141" height="746" alt="maxtorque" src="https://github.com/user-attachments/assets/6a5927ec-01ca-4c1f-89df-c8e03bd55f88"/>
+    </td>
+    <td>
+<img width="1141" height="746" alt="maxtorque" src="https://github.com/user-attachments/assets/6a5927ec-01ca-4c1f-89df-c8e03bd55f88"/>
     
 *Fig. 3.B.2 Max Engine Torque Plot of Diesel Engine*
 
-
-</div>
-<div align="center">
-    <img width="1142" height="746" alt="Figure_2" src="https://github.com/user-attachments/assets/d7ea3b0f-7cc6-47b9-a34a-fe01a8c7c082"/>
+    </td>
+<img width="1142" height="746" alt="Figure_2" src="https://github.com/user-attachments/assets/d7ea3b0f-7cc6-47b9-a34a-fe01a8c7c082"/>
     
 *Fig. 3.B.3 Generator and Inverter Efficiency map*
-
+    
     
 </div>
 <div align="center">
@@ -133,7 +134,7 @@ The chosen optimal point operating point of the engine is 1700 RPM at 100 Nm. Th
     
 *Fig. 3.B.4 Motor and Generator Max Torque*
 
-    
+    </table>
 </div>
 
 Since the engine will only operate at the constant operating point, it will decrease the fuel consumption, and the generator will perform well at the selected speed, as the minimum torque limit of the generator is well above the operating point. The same operating point for the motor inverter is only around 90% efficient. One design component that can be explored is modifying the design of the engine or the motor + inverter to have the same, optimal operating point to minimize losses even further.
