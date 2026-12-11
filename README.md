@@ -108,12 +108,22 @@ The torque and speed of the engine are fed into the generator. The generator has
 The chosen optimal point operating point of the engine is 1700 RPM at 100 Nm. This value is based off the diesel engine fuel consumption rate contour plot presented in [1]. The diesel engine was chosen for this purpose as, they are far more fuel efficient compared to gasoline engines, resulting in better fuel economy [1].
 <div align="center"><img width="1141" height="746" alt="Figure_1" src="https://github.com/user-attachments/assets/e4c65def-c625-4078-bc3f-37b8d43e603a" />
 </div>
+
 *Fig. 3.B.1 Engine fuel consumption rate map in (g/Kwh)*
-<div align="center"></div>
+<div align="center">
+    <img width="1141" height="746" alt="maxtorque" src="https://github.com/user-attachments/assets/6a5927ec-01ca-4c1f-89df-c8e03bd55f88" />
+</div>
+
 *Fig. 3.B.2 Max Engine Torque Plot of Diesel Engine*
-<div align="center"></div>
+<div align="center">
+    <img width="1142" height="746" alt="Figure_2" src="https://github.com/user-attachments/assets/d7ea3b0f-7cc6-47b9-a34a-fe01a8c7c082" />
+</div>
+
 *Fig. 3.B.3 Generator and Inverter Efficiency map*
-<div align="center"></div>
+<div align="center">
+    <img width="1126" height="746" alt="untitled1" src="https://github.com/user-attachments/assets/3dbdf401-59ab-4c60-8527-9782270ee4fb" />
+</div>
+
 *Fig. 3.B.4 Motor and Generator Max Torque*
 
 Since the engine will only operate at the constant operating point, it will decrease the fuel consumption, and the generator will perform well at the selected speed, as the minimum torque limit of the generator is well above the operating point. The same operating point for the motor inverter is only around 90% efficient. One design component that can be explored is modifying the design of the engine or the motor + inverter to have the same, optimal operating point to minimize losses even further.
