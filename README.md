@@ -44,7 +44,7 @@ The vehicle model used for this study is based on a model of the 2015 chevy spar
 - UDDS #3, Hwy #2, UDDS #4
 
 The measured data compared to the logged data of the vehicle tests showed the following error in energy consumption:
-
+<div align="center">
 **Table 3.A.1. Assignment 1 Results**
 
 | Drive Cycle | % Difference in Energy Use |
@@ -53,9 +53,9 @@ The measured data compared to the logged data of the vehicle tests showed the fo
 | 61508013 | -0.97703 |
 | 61508014 | 3.8613 |
 | 61508015 | -0.97044 |
-
+</div>
 This shows that the vehicle model sufficiently simulates closely to the vehicle but is overestimating losses in the motor to compensate for losses elsewhere in the model, which could be the reason for the higher energy use in a case with steady state speed for a large fraction of the drive cycle.
-
+<div align="center">
 **Table 3.A.2. Vehicle Parameters**
 
 | Parameter | Value | Unit | Source |
@@ -78,11 +78,12 @@ This shows that the vehicle model sufficiently simulates closely to the vehicle 
 | ESS Plant Capacity | 55.76 (18.5 Kwh) | Ah | [8] |
 | Kp | 1000 | - | - |
 | Ki | 20.25 | - | - |
-
+</div>
 ### B. Hybrid Engine
 
 The hybrid engine model used in this study was added to the plant, by taking speed from the vehicle plant, the operating mode from the control input and predetermined operating points as inputs. The engine plant outputs the engine speed, engine torque and the engine data bus.
 
+<div align="center">
 **Table 3.B.1. Engine Parameters**
 
 | Parameter | Value | Unit | Source |
@@ -101,7 +102,7 @@ The hybrid engine model used in this study was added to the plant, by taking spe
 | Accessory Power | 500 | W | [1] |
 | Idle Speed | 600 | rpm | [1] |
 | Engine Fired Speed | 600 | rpm | [1] |
-
+</div>
 The torque and speed of the engine are fed into the generator. The generator has the engine operating points and the battery voltage as inputs. Using the same motor plant as the main traction motor, a current is calculated, and the generator bus signal is also created. The current from the generator is subtracted from the total current leaving the battery, this is because the current from the generator is entering the battery unlike the current drawn from the traction motor and the electrical accessory which draw power from the battery and are added to the block.
 
 The chosen optimal point operating point of the engine is 1700 RPM at 100 Nm. This value is based off the diesel engine fuel consumption rate contour plot presented in [1]. The diesel engine was chosen for this purpose as, they are far more fuel efficient compared to gasoline engines, resulting in better fuel economy [1].
