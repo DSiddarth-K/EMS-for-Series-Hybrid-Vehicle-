@@ -371,54 +371,67 @@ Test 1 uses the CD-CS Controller with a CD threshold at 35 and CD threshold of 2
 <div align="center">
 <table>
 <tr>
-    <td>
-        <img width="1130" height="746" alt="Test3_engspeed_2000_0000" src="https://github.com/user-attachments/assets/661a62f4-f439-4e55-b6fd-301701486cf6" />
+<td>
+<img width="1130" height="746" alt="Test3_engspeed_2000_0000" src="https://github.com/user-attachments/assets/661a62f4-f439-4e55-b6fd-301701486cf6" />
     
 *Fig. 5.A.5 Test 3, MPC α1 = 2000 and α2 = 0*
-    </td>
-    <td>
-        <img width="1153" height="746" alt="Test3_SOC_2000_0005" src="https://github.com/user-attachments/assets/07d35219-9055-4a01-b989-92d97c615f34" />
+</td>
+<td>
+<img width="1153" height="746" alt="Test3_SOC_2000_0005" src="https://github.com/user-attachments/assets/07d35219-9055-4a01-b989-92d97c615f34" />
 
 *Fig. 5.A.6 Test 3, Engine Speed*
-    </td>
+</td>
 </tr>
 <tr>
-    <td>
-    <img width="1130" height="746" alt="test4_soc" src="https://github.com/user-attachments/assets/7f5d7cfb-9dea-4312-a5a2-a9a330b24c61" />
+<td>
+<img width="1130" height="746" alt="test4_soc" src="https://github.com/user-attachments/assets/7f5d7cfb-9dea-4312-a5a2-a9a330b24c61" />
 
 *Fig. 5.A.7 Test 4, MPC α1 = 2000 and α2 = 0.05*
         
-    </td>
-    <td>
-    <img width="1153" height="746" alt="test8_engspeed" src="https://github.com/user-attachments/assets/096e57d3-c28d-40f6-9562-ba4ee91cc4c8" />
+</td>
+<td>
+<img width="1153" height="746" alt="test8_engspeed" src="https://github.com/user-attachments/assets/096e57d3-c28d-40f6-9562-ba4ee91cc4c8" />
 
 *Fig. 5.A.8 Test 4, MPC α1 = 2000 and α2 = 0.05*
-    </td>
+</td>
 </tr>
-</table>
+<tr>
+<td>
 <img width="1130" height="746" alt="test9_soc" src="https://github.com/user-attachments/assets/d5e6d2ac-42f9-4802-beb9-79b152f40917" />
 
 *Fig. 5.A.9 Test 5, MPC α1 = 2000 and α2 = 0.005*
-
+</td>
+<td>
 <img width="1153" height="746" alt="test5_endspeed" src="https://github.com/user-attachments/assets/4cd09c86-2bc0-4c56-b7d7-b325eca7706d" />
 
 *Fig. 5.A.10 Test 5, MPC α1 = 2000 and α2 = 0.005*
-
+</td>
+</tr>
+<tr>
+<td>
 <img width="1130" height="746" alt="test6_soc" src="https://github.com/user-attachments/assets/9a83ba11-d6eb-4e62-b8a1-c7cab85ccba7" />
 
 *Fig. 5.A.11 Test 6, MPC α1 = 2000 and α2 = 5e-8*
-
+</td>
+<td>
 <img width="1153" height="746" alt="test6_engspeed" src="https://github.com/user-attachments/assets/a3a6ba15-5114-46c9-b04a-65cc960735b9" />
 
-*Fig. 5.A.12 Test 6, MPC α1 = 2000 and α2 = 5e-8*
-
-<img width="1130" height="746" alt="test7_soc" src="https://github.com/user-attachments/assets/cdc74b6a-2f78-4f42-9653-3b0108096b50" />
+*Fig. 5.A.12 Test 6, MPC α1 = 2000 and α2 = 5e-8*    
+</td>
+</tr>
+<tr>
+    <td>
+        <img width="1130" height="746" alt="test7_soc" src="https://github.com/user-attachments/assets/cdc74b6a-2f78-4f42-9653-3b0108096b50" />
 
 *Fig. 5.A.13 Test 7, MPC α1 = 4000 and α2 = 0.02*
-
-<img width="1153" height="746" alt="test7_engspd" src="https://github.com/user-attachments/assets/a47040ac-fb69-49dd-830f-a5bdaa124042" />
+    </td>
+    <td>
+    <img width="1153" height="746" alt="test7_engspd" src="https://github.com/user-attachments/assets/a47040ac-fb69-49dd-830f-a5bdaa124042" />
 
 *Fig. 5.A.14 Test 7, MPC α1 = 2000 and α2 = 0.02*
+    </td>
+</tr>
+</table>
 </div>
 
 **Table 5.A.1 Test Results of CD-CS and MPC Controller at Various Wights**
