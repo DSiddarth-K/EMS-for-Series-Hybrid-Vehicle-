@@ -369,21 +369,32 @@ The chosen reference value for SOC will be 30 to replicate a practical vehicle o
 </div>
 Test 1 uses the CD-CS Controller with a CD threshold at 35 and CD threshold of 25. The engine fires only three times but is on for longer to charge the SOC up by 10%. Test 2 uses the same controller but with a narrower band at CD threshold of 31 and a CS threshold of 29. The narrower band results in the engine firing more often for shorter periods.
 <div align="center">
-<img width="1130" height="746" alt="Test3_engspeed_2000_0000" src="https://github.com/user-attachments/assets/661a62f4-f439-4e55-b6fd-301701486cf6" />
+<table>
+<tr>
+    <td>
+        <img width="1130" height="746" alt="Test3_engspeed_2000_0000" src="https://github.com/user-attachments/assets/661a62f4-f439-4e55-b6fd-301701486cf6" />
     
 *Fig. 5.A.5 Test 3, MPC α1 = 2000 and α2 = 0*
-    
-<img width="1153" height="746" alt="Test3_SOC_2000_0005" src="https://github.com/user-attachments/assets/07d35219-9055-4a01-b989-92d97c615f34" />
+    </td>
+    <td>
+        <img width="1153" height="746" alt="Test3_SOC_2000_0005" src="https://github.com/user-attachments/assets/07d35219-9055-4a01-b989-92d97c615f34" />
 
 *Fig. 5.A.6 Test 3, Engine Speed*
-
-<img width="1130" height="746" alt="test4_soc" src="https://github.com/user-attachments/assets/7f5d7cfb-9dea-4312-a5a2-a9a330b24c61" />
+    </td>
+</tr>
+<tr>
+    <td>
+    <img width="1130" height="746" alt="test4_soc" src="https://github.com/user-attachments/assets/7f5d7cfb-9dea-4312-a5a2-a9a330b24c61" />
 
 *Fig. 5.A.7 Test 4, MPC α1 = 2000 and α2 = 0.05*
-
-<img width="1153" height="746" alt="test8_engspeed" src="https://github.com/user-attachments/assets/096e57d3-c28d-40f6-9562-ba4ee91cc4c8" />
+        
+    </td>
+    <td>
+    <img width="1153" height="746" alt="test8_engspeed" src="https://github.com/user-attachments/assets/096e57d3-c28d-40f6-9562-ba4ee91cc4c8" />
 
 *Fig. 5.A.8 Test 4, MPC α1 = 2000 and α2 = 0.05*
+    </td>
+</tr>
 
 <img width="1130" height="746" alt="test9_soc" src="https://github.com/user-attachments/assets/d5e6d2ac-42f9-4802-beb9-79b152f40917" />
 
