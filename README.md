@@ -457,10 +457,11 @@ The tests above were performed with a clock period of 2. Since the clock block i
 | 9 | -1.5642 | -0.24739 | 6.1539 | 1.3376 | 1.3571 | 1.9642 |
 | 10 | -1.0409 | -0.020136 | 5.4432 | 1.235 | 1.2391 | 9.1919 |
 | 11 | -1.6627 | -0.03386 | 6.0845 | 1.138 | 1.1468 | 4.129 |
-
+<div align="center">
 <img width="355" height="213" alt="image" src="https://github.com/user-attachments/assets/810409c4-0ffd-407a-aef4-6efdf3275ebb" />
 
 *Fig. 5.A.23 Sweep of Periods*
+</div>
 
 ## VI. Discussion
 
