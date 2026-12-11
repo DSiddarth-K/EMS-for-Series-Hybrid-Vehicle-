@@ -395,7 +395,7 @@ Test 1 uses the CD-CS Controller with a CD threshold at 35 and CD threshold of 2
 *Fig. 5.A.8 Test 4, MPC α1 = 2000 and α2 = 0.05*
     </td>
 </tr>
-
+</table>
 <img width="1130" height="746" alt="test9_soc" src="https://github.com/user-attachments/assets/d5e6d2ac-42f9-4802-beb9-79b152f40917" />
 
 *Fig. 5.A.9 Test 5, MPC α1 = 2000 and α2 = 0.005*
