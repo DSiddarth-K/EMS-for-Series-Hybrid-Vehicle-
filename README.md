@@ -111,24 +111,24 @@ The chosen optimal point operating point of the engine is 1700 RPM at 100 Nm. Th
 <div align="center">
 <table>
 <tr>
-<td>
+<td align="center">
         <img width="1141" height="746" alt="Figure_1" src="https://github.com/user-attachments/assets/e4c65def-c625-4078-bc3f-37b8d43e603a"/>
     
 *Fig. 3.B.1 Engine fuel consumption rate map in (g/Kwh)*
 </td>
-<td>
+<td align="center">
 <img width="1141" height="746" alt="maxtorque" src="https://github.com/user-attachments/assets/6a5927ec-01ca-4c1f-89df-c8e03bd55f88"/>
     
 *Fig. 3.B.2 Max Engine Torque Plot of Diesel Engine*
 </td>
 </tr>
 <tr>
-<td>
+<td align="center">
 <img width="1142" height="746" alt="Figure_2" src="https://github.com/user-attachments/assets/d7ea3b0f-7cc6-47b9-a34a-fe01a8c7c082"/>
     
 *Fig. 3.B.3 Generator and Inverter Efficiency map*
 </td>
-<td>
+<td align="center">
 
 <img width="1126" height="746" alt="untitled1" src="https://github.com/user-attachments/assets/3dbdf401-59ab-4c60-8527-9782270ee4fb"/>
     
