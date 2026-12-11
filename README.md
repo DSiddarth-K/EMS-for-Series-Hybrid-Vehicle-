@@ -422,19 +422,31 @@ Test 1 uses the CD-CS Controller with a CD threshold at 35 and CD threshold of 2
 | 7 | -1.0113 | -0.0809 | 5.4563 | 1.2387 | 1.2463 | 9.7376 |
 
 The tests above were performed with a clock period of 2. Since the clock block in Simulink is high for the first half of the period, the prediction calculations are triggered every other second, and the prediction horizon is 1 second, the prediction inputs and predictions persist for that time period. If the period is decreased this could further increase the frequency of the engine turn on/off. There is a clear tradeoff between fuel consumption and SOC tracking in the test results as turning off the engine results in lower fuel consumption but worse SOC tracking.
-
+<div align="center">
+<img width="1130" height="746" alt="test 8_soc" src="https://github.com/user-attachments/assets/43470572-c372-41ea-bd89-9f5fd1e19c5f" />
+    
 *Fig. 5.A.15 Test 8, MPC α1 = 4000 and α2 = 0.02 with period = 1*
+
+<img width="1153" height="746" alt="test8_engspeed" src="https://github.com/user-attachments/assets/a3cf89af-3cc8-4623-af30-6792be268f62" />
 
 *Fig. 5.A.16 Test 8, MPC α1 = 4000 and α2 = 0.02 with period 1*
 
+<img width="1130" height="746" alt="test9_soc" src="https://github.com/user-attachments/assets/a123123c-3464-4197-8ef7-d24600a8a6f5" />
+
 *Fig. 5.A.17 Test 9, MPC α1 = 2000 and α2 = 0.0 with period = 1*
+
+<img width="1153" height="746" alt="test9_engspeed" src="https://github.com/user-attachments/assets/8550c2c8-b22a-430f-977b-ae25d351ace5" />
 
 *Fig. 5.A.18 Test 9, MPC α1 = 2000 and α2 = 0.00 with period = 1*
 
+<img width="1130" height="746" alt="Test11_SOC" src="https://github.com/user-attachments/assets/1537094b-93e6-49a1-b937-35a3f2a06752" />
+
 *Fig. 5.A.21 Test 11, MPC α1 = 2000 and α2 = 0.0 with period = 10*
 
-*Fig. 5.A.22 Test 11, MPC α1 = 2000 and α2 = 0.0 with period = 10*
+<img width="1153" height="746" alt="test11_engspeed" src="https://github.com/user-attachments/assets/9f47550d-52d7-48a0-8371-7cd3b2ce3783" />
 
+*Fig. 5.A.22 Test 11, MPC α1 = 2000 and α2 = 0.0 with period = 10*
+</div>
 **Table 5.A.2 Test Results of MPC Controller with Periods 1 and 10**
 
 | Test | Net Energy Use (kWh) | Cranking Energy Consumed (kWh) | Engine Energy Generated (kWh) | Fuel Consumption (L/100km) | Fuel Consumption Corrected (L/100km) | RMSE SOC |
@@ -443,6 +455,8 @@ The tests above were performed with a clock period of 2. Since the clock block i
 | 9 | -1.5642 | -0.24739 | 6.1539 | 1.3376 | 1.3571 | 1.9642 |
 | 10 | -1.0409 | -0.020136 | 5.4432 | 1.235 | 1.2391 | 9.1919 |
 | 11 | -1.6627 | -0.03386 | 6.0845 | 1.138 | 1.1468 | 4.129 |
+
+<img width="355" height="213" alt="image" src="https://github.com/user-attachments/assets/810409c4-0ffd-407a-aef4-6efdf3275ebb" />
 
 *Fig. 5.A.23 Sweep of Periods*
 
