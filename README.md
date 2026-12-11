@@ -79,6 +79,7 @@ This shows that the vehicle model sufficiently simulates closely to the vehicle 
 | Kp | 1000 | - | - |
 | Ki | 20.25 | - | - |
 </div>
+
 ### B. Hybrid Engine
 
 The hybrid engine model used in this study was added to the plant, by taking speed from the vehicle plant, the operating mode from the control input and predetermined operating points as inputs. The engine plant outputs the engine speed, engine torque and the engine data bus.
@@ -106,33 +107,33 @@ The hybrid engine model used in this study was added to the plant, by taking spe
 The torque and speed of the engine are fed into the generator. The generator has the engine operating points and the battery voltage as inputs. Using the same motor plant as the main traction motor, a current is calculated, and the generator bus signal is also created. The current from the generator is subtracted from the total current leaving the battery, this is because the current from the generator is entering the battery unlike the current drawn from the traction motor and the electrical accessory which draw power from the battery and are added to the block.
 
 The chosen optimal point operating point of the engine is 1700 RPM at 100 Nm. This value is based off the diesel engine fuel consumption rate contour plot presented in [1]. The diesel engine was chosen for this purpose as, they are far more fuel efficient compared to gasoline engines, resulting in better fuel economy [1].
-<div align="center"><img width="1141" height="746" alt="Figure_1" src="https://github.com/user-attachments/assets/e4c65def-c625-4078-bc3f-37b8d43e603a" />
+<div align="center"><img width="1141" height="746" alt="Figure_1" src="https://github.com/user-attachments/assets/e4c65def-c625-4078-bc3f-37b8d43e603a"/>
+    *Fig. 3.B.1 Engine fuel consumption rate map in (g/Kwh)*
 </div>
 
-*Fig. 3.B.1 Engine fuel consumption rate map in (g/Kwh)*
+
 <div align="center">
-    <img width="1141" height="746" alt="maxtorque" src="https://github.com/user-attachments/assets/6a5927ec-01ca-4c1f-89df-c8e03bd55f88" />
+    <img width="1141" height="746" alt="maxtorque" src="https://github.com/user-attachments/assets/6a5927ec-01ca-4c1f-89df-c8e03bd55f88"/>
+    *Fig. 3.B.2 Max Engine Torque Plot of Diesel Engine*
 </div>
-
-*Fig. 3.B.2 Max Engine Torque Plot of Diesel Engine*
 <div align="center">
-    <img width="1142" height="746" alt="Figure_2" src="https://github.com/user-attachments/assets/d7ea3b0f-7cc6-47b9-a34a-fe01a8c7c082" />
+    <img width="1142" height="746" alt="Figure_2" src="https://github.com/user-attachments/assets/d7ea3b0f-7cc6-47b9-a34a-fe01a8c7c082"/>
+    *Fig. 3.B.3 Generator and Inverter Efficiency map*
 </div>
-
-*Fig. 3.B.3 Generator and Inverter Efficiency map*
 <div align="center">
-    <img width="1126" height="746" alt="untitled1" src="https://github.com/user-attachments/assets/3dbdf401-59ab-4c60-8527-9782270ee4fb" />
+    <img width="1126" height="746" alt="untitled1" src="https://github.com/user-attachments/assets/3dbdf401-59ab-4c60-8527-9782270ee4fb"/>
+    *Fig. 3.B.4 Motor and Generator Max Torque*
 </div>
-
-*Fig. 3.B.4 Motor and Generator Max Torque*
 
 Since the engine will only operate at the constant operating point, it will decrease the fuel consumption, and the generator will perform well at the selected speed, as the minimum torque limit of the generator is well above the operating point. The same operating point for the motor inverter is only around 90% efficient. One design component that can be explored is modifying the design of the engine or the motor + inverter to have the same, optimal operating point to minimize losses even further.
 
 The engine block takes the operating point to enable the correct operating mode calculation and output the respective torque and speed from the block.
 
+<div align="center">
+    <img width="235" height="162" alt="image" src="https://github.com/user-attachments/assets/5ea45521-f8b8-4599-8866-d05aaf5062b0" /><img width="242" height="162" alt="image" src="https://github.com/user-attachments/assets/7b314c09-ff67-4f83-997f-a716251589ee" />
 
-*Fig. 3.B.3 Engine Op Mode Calculation Selection*
-
+    *Fig. 3.B.3 Engine Op Mode Calculation Selection*
+</div>
 The engine contains 4 modes that it can operate in, which are calculated in this block, assigned and output above. The modes implemented are:
 
 - Cranking mode assigned as mode 0
@@ -280,23 +281,32 @@ where x is the off, on or idle engine mode and α1 and α2 are cost function wei
 
 ### A. No Controller
 
+<div align="center">
+<img width="1130" height="746" alt="nocontroller" src="https://github.com/user-attachments/assets/e76906ff-a805-4583-8564-93a98ebd135d" />
 *Fig. 4.A.1 SOC without hybrid engine*
-
+</div>
 As expected, when the hybrid engine does not turn on, the SOC is not managed well, leading to the battery depleting to dangerously low levels.
 
 ### B. Rule Based
 
+<div align="center">
+<img width="1130" height="746" alt="rule based" src="https://github.com/user-attachments/assets/7b63674c-d2fd-4b60-b665-d831e02c49e1" />
 *Fig. 4.B.1 Rule Based Control of SOC with 61 and 59 CD-CS Thresholds*
-
+</div>
 With a rule-based controller, the SOC is managed between the band described by the CD-CS thresholds, which verifies the functionality of the controller.
 
 ### C. MPC
 
+<div align="center">
+<img width="1130" height="746" alt="mpc" src="https://github.com/user-attachments/assets/a0d68521-75e5-4247-abf8-2015cda1c977" />
 *Fig. 4.C.1 MPC Control of SOC reference of 60, α1 = 1 and α2 = 0*
-
+</div>
 With the MPC controller, the SOC is managed very well, closely to the reference.
 
+<div align="center">
+<img width="1153" height="746" alt="enginespeedmpc" src="https://github.com/user-attachments/assets/2d1facd5-6d1c-4e46-8132-b1719155e8f8" />
 *Fig. 4.C.2 Engine Speed of MPC Controlled Engine*
+</div>
 
 This shows the engine being turned on, off and idled based on the MPC controller. These simulations confirm the hybrid engine and controllers are working as expected. The study will be performed with the SOC starting at the reference level, so less SOC correction will be required. Different parameters will be tested to compare the effect on the SOC error and fuel consumption.
 
