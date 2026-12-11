@@ -116,17 +116,18 @@ The chosen optimal point operating point of the engine is 1700 RPM at 100 Nm. Th
 <div align="center">
     <img width="1141" height="746" alt="maxtorque" src="https://github.com/user-attachments/assets/6a5927ec-01ca-4c1f-89df-c8e03bd55f88"/>
     
-    *Fig. 3.B.2 Max Engine Torque Plot of Diesel Engine*
+*Fig. 3.B.2 Max Engine Torque Plot of Diesel Engine*
+
 </div>
 <div align="center">
     <img width="1142" height="746" alt="Figure_2" src="https://github.com/user-attachments/assets/d7ea3b0f-7cc6-47b9-a34a-fe01a8c7c082"/>
     
-    *Fig. 3.B.3 Generator and Inverter Efficiency map*
+*Fig. 3.B.3 Generator and Inverter Efficiency map*
 </div>
 <div align="center">
     <img width="1126" height="746" alt="untitled1" src="https://github.com/user-attachments/assets/3dbdf401-59ab-4c60-8527-9782270ee4fb"/>
     
-    *Fig. 3.B.4 Motor and Generator Max Torque*
+*Fig. 3.B.4 Motor and Generator Max Torque*
 </div>
 
 Since the engine will only operate at the constant operating point, it will decrease the fuel consumption, and the generator will perform well at the selected speed, as the minimum torque limit of the generator is well above the operating point. The same operating point for the motor inverter is only around 90% efficient. One design component that can be explored is modifying the design of the engine or the motor + inverter to have the same, optimal operating point to minimize losses even further.
@@ -137,7 +138,7 @@ The engine block takes the operating point to enable the correct operating mode 
     <img width="235" height="162" alt="image" src="https://github.com/user-attachments/assets/5ea45521-f8b8-4599-8866-d05aaf5062b0" />
     <img width="242" height="162" alt="image" src="https://github.com/user-attachments/assets/7b314c09-ff67-4f83-997f-a716251589ee" />
 
-    *Fig. 3.B.3 Engine Op Mode Calculation Selection*
+*Fig. 3.B.3 Engine Op Mode Calculation Selection*
 </div>
 The engine contains 4 modes that it can operate in, which are calculated in this block, assigned and output above. The modes implemented are:
 
