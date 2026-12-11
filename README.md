@@ -112,7 +112,7 @@ The chosen optimal point operating point of the engine is 1700 RPM at 100 Nm. Th
 <table>
 <tr>
 <td align="center">
-        <img width="1141" height="746" alt="Figure_1" src="https://github.com/user-attachments/assets/e4c65def-c625-4078-bc3f-37b8d43e603a"/>
+<img width="1141" height="746" alt="Figure_1" src="https://github.com/user-attachments/assets/e4c65def-c625-4078-bc3f-37b8d43e603a"/>
     
 *Fig. 3.B.1 Engine fuel consumption rate map in (g/Kwh)*
 </td>
