@@ -56,6 +56,7 @@ The measured data compared to the logged data of the vehicle tests showed the fo
 </div>
 This shows that the vehicle model sufficiently simulates closely to the vehicle but is overestimating losses in the motor to compensate for losses elsewhere in the model, which could be the reason for the higher energy use in a case with steady state speed for a large fraction of the drive cycle.
 <div align="center">
+    
 **Table 3.A.2. Vehicle Parameters**
 
 | Parameter | Value | Unit | Source |
