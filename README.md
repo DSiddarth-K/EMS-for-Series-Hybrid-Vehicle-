@@ -227,7 +227,7 @@ This ensures that the SOC will drop to a certain threshold before the engine tur
 The following structure is used to calculate the predicted SOC and fuel consumption to be input in the cost function. These blocks generally take the battery SOC and the current into battery as inputs with vehicle speed and engine speed for the on and idle operation modes. The blocks output the predicted SOC and fuel consumption.
 
 These blocks are all triggered subsystems on a rising edge, which is connected to a clock block, which triggers the subsystem every cycle. This method allows the equation to get an updated state of the vehicle, battery and engine based on the period of the clock. These equations have two changes consistent across all modes. First, only the current into battery state that is an input into the equation is added to the current that is output from the generator in the prediction subsystem. Second, the SOC is normally calculated using the following equation [1]:
-div align="center"
+<div align="center">
 
 $\SOC(t)=SOC(t_i)+\frac{1}{Cap_{Ah}\,3600} \int_{t_1}^{t} I(t)\eta_{bat}(SOC,T,\operatorname{sign}(I(t)))\,dt$
 </div>
@@ -304,22 +304,21 @@ The chosen reference value for SOC will be 30 to replicate a practical vehicle o
     
 *Fig. 5.A.1 Test 1, CD-CS Threshold 35,25*
 </td>
-<td>
+<td align="center">
 <img width="1153" height="746" alt="Test1_3525_engspd" src="https://github.com/user-attachments/assets/a9f78ea9-93bd-4ff5-8ac1-f03a3e824ec7" />
     
 *Fig. 5.A.2 Test 1, Engine Speed*
 </td>    
 <tr>
-    <td>
+<td align="center">
 <img width="1130" height="746" alt="test1_3129" src="https://github.com/user-attachments/assets/0a8f0d0a-eae3-4c14-9501-0296f786ee88" />
     
 *Fig. 5.A.3 Test 2, CD-CS Threshold 31,29*
-    </td>
-<td>
+</td>
+<td align="center">
 <img width="1153" height="746" alt="test1_3129_engspd" src="https://github.com/user-attachments/assets/83bca4a3-4626-48d1-aef5-316884eae96f" />
     
 *Fig. 5.A.4 Test 2, Engine Speed*
-
 </td>
 </tr>
 </table>
@@ -407,8 +406,8 @@ The tests above were performed with a clock period of 2. Since the clock block i
 
 <div align="center">
 <table>
-    <tr>
-        <td align="center>
+<tr>
+<td align="center>
 <img width="1130" height="746" alt="test 8_soc" src="https://github.com/user-attachments/assets/43470572-c372-41ea-bd89-9f5fd1e19c5f" />
     
 *Fig. 5.A.15 Test 8, MPC α1 = 4000 and α2 = 0.02 with period = 1*
@@ -420,7 +419,7 @@ The tests above were performed with a clock period of 2. Since the clock block i
 </td>
 </tr>
 <tr>
-    <td align="center>
+<td align="center>
 <img width="1130" height="746" alt="test9_soc" src="https://github.com/user-attachments/assets/a123123c-3464-4197-8ef7-d24600a8a6f5" />
 
 *Fig. 5.A.17 Test 9, MPC α1 = 2000 and α2 = 0.0 with period = 1*
