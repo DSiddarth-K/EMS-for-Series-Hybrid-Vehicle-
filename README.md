@@ -159,10 +159,7 @@ The engine contains 4 modes that it can operate in, which are calculated in this
 
 Each of the engine modes has a separate calculation. The cranking mode block has the cranking enable and cranking enable from the previous time step as input and the engine torque and speed output. The cranking block implements the following equations [1]:
 
-$$
-\tau_{crank} = J_{eng}\frac{d\omega}{dt} + \tau_{acess} + \tau_{cct}
-\tag{1}
-$$
+$\tau_{crank} = J_{eng}\frac{d\omega}{dt} + \tau_{acess} + \tau_{cct}$
 
 $$
 \omega_{eng} = \frac{1}{J_{eng}}
