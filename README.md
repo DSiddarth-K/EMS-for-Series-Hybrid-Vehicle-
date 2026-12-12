@@ -187,7 +187,7 @@ $\omega_{eng} = \frac{1}{J_{eng}}\int (\tau_{starter} - \tau_{acess} - \tau_{cct
 $\tau_{cct} = \alpha_1(T)d\cdot\delta(t) + \alpha_2(T)sgn(\omega) + \alpha_3(T)\left(\frac{\omega_{eng}}{\omega_{eng,max}}\right) + \alpha_4(T)\left(\frac{\omega_{eng}}{\omega_{eng,max}}\right)^2$
 <br>
 </div>
-The model required implementing the integrators that were reset by the mode enable. The Dirac function was implemented by only passing the product of α₁(T) × d to the rest of the function if the speed was below some threshold. The output of this block results in an engine speed that increases until the Engine Fired Speed threshold is met, starting at 0 while outputting a negative torque. The negative torque will get passed as a negative current from the generator into the current sum block; since the current from the generator is subtracted from this block, the negative torque will result in the engine requesting power from the battery to crank the engine.
+The model required implementing the integrators that were reset by the mode enable. The Dirac function was implemented by only passing the product of α₁(T)*d* to the rest of the function if the speed was below some threshold. The output of this block results in an engine speed that increases until the Engine Fired Speed threshold is met, starting at 0 while outputting a negative torque. The negative torque will get passed as a negative current from the generator into the current sum block; since the current from the generator is subtracted from this block, the negative torque will result in the engine requesting power from the battery to crank the engine.
 
 The engine governor was implemented in the engine model, but caused issues in the controller equation, as a result the choice to output a constant torque and speed was made. The chosen idle operating point is at 600 rpm which will output a maximum torque of 60Nm based on the max torque speed of the engine, this was a relatively efficient point at the lower speeds of the engine. This gets sent as a positive torque that is captured by the motor which sends a positive current into current leaving battery sum block as a negative as the current is flowing into the battery.
 
@@ -241,9 +241,17 @@ Engine ON Latch IF in ON Mode
 This ensures that the SOC will drop to a certain threshold before the engine turns on and will turn off the engine when a threshold is met. The latch ensures that the engine stays on until the upper limit of the band is reached to avoid constant engine turn on and off at the lower limit. The engine speed is used to ensure the engine cranks before turning on.
 
 ### E. Discretized Equations
+<div align="center">
+    <table>
+        <tr>
+            <td>
+                <img width="980" height="807" alt="image" src="https://github.com/user-attachments/assets/5d2831a2-e301-43f2-9641-9c46b674a7ff" />
+            </td>
+        </tr>
+    </table>
 
 *Fig. 3.E.1 Discretized Equations for Operation Modes*
-
+</div>
 The following structure is used to calculate the predicted SOC and fuel consumption to be input in the cost function. These blocks generally take the battery SOC and the current into battery as inputs with vehicle speed and engine speed for the on and idle operation modes. The blocks output the predicted SOC and fuel consumption.
 
 These blocks are all triggered subsystems on a rising edge, which is connected to a clock block, which triggers the subsystem every cycle. This method allows the equation to get an updated state of the vehicle, battery and engine based on the period of the clock. These equations have two changes consistent across all modes. First, only the current into battery state that is an input into the equation is added to the current that is output from the generator in the prediction subsystem. Second, the SOC is normally calculated using the following equation [1]:
