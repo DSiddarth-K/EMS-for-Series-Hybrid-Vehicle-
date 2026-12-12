@@ -142,10 +142,10 @@ Since the engine will only operate at the constant operating point, it will decr
 The engine block takes the operating point to enable the correct operating mode calculation and output the respective torque and speed from the block.
 
 <div align="center">
-    <img width="235" height="162" alt="image" src="https://github.com/user-attachments/assets/5ea45521-f8b8-4599-8866-d05aaf5062b0" />
-    <img width="242" height="162" alt="image" src="https://github.com/user-attachments/assets/7b314c09-ff67-4f83-997f-a716251589ee" />
+    <img width="667" height="462" alt="image" src="https://github.com/user-attachments/assets/4192b60a-b22c-4176-b238-2f62eb854ce8" />
+    <img width="670" height="452" alt="image" src="https://github.com/user-attachments/assets/efe54b12-83b4-4aba-8648-0f089480c00c" />
 
-*Fig. 3.B.3 Engine Op Mode Calculation Selection*
+*Fig. 3.B.4 Engine Op Mode Calculation Selection*
 
 </div>
 The engine contains 4 modes that it can operate in, which are calculated in this block, assigned and output above. The modes implemented are:
@@ -155,7 +155,7 @@ The engine contains 4 modes that it can operate in, which are calculated in this
 - Off mode assigned as mode 2
 - On mode assigned as mode 3
 
-*Fig. 3.B.4 Engine Op Inputs and Outputs*
+*Fig. 3.B.5 Engine Op Inputs and Outputs*
 
 Each of the engine modes has a separate calculation. The cranking mode block has the cranking enable and cranking enable from the previous time step as input and the engine torque and speed output. The cranking block implements the following equations [1]:
 <div align="center">
