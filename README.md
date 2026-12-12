@@ -160,21 +160,19 @@ The engine contains 4 modes that it can operate in, which are calculated in this
 Each of the engine modes has a separate calculation. The cranking mode block has the cranking enable and cranking enable from the previous time step as input and the engine torque and speed output. The cranking block implements the following equations [1]:
 
 $$
-\tau_{crank} = J_{eng}\frac{d\omega}{dt}
-+ \tau_{access} + \tau_{cct}
+\tau_{crank} = J_{eng}\frac{d\omega}{dt} + \tau_{acess} + \tau_{cct}
 \tag{1}
 $$
 
 $$
 \omega_{eng} = \frac{1}{J_{eng}}
-\int \left(\tau_{starter} - \tau_{access} - \tau_{cct}\right)\,dt
+\int (\tau_{starter} - \tau_{acess} - \tau_{cct})\,dt
 \tag{2}
 $$
 
 $$
-\tau_{cct} =
-\alpha_1(T)d\cdot\delta(t)
-+ \alpha_2(T)\operatorname{sgn}(\omega)
+\tau_{cct} = \alpha_1(T)d\cdot\delta(t)
++ \alpha_2(T)sgn(\omega)
 + \alpha_3(T)\left(\frac{\omega_{eng}}{\omega_{eng,max}}\right)
 + \alpha_4(T)\left(\frac{\omega_{eng}}{\omega_{eng,max}}\right)^2
 \tag{3}
