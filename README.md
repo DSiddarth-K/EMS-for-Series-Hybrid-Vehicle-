@@ -227,9 +227,10 @@ This ensures that the SOC will drop to a certain threshold before the engine tur
 The following structure is used to calculate the predicted SOC and fuel consumption to be input in the cost function. These blocks generally take the battery SOC and the current into battery as inputs with vehicle speed and engine speed for the on and idle operation modes. The blocks output the predicted SOC and fuel consumption.
 
 These blocks are all triggered subsystems on a rising edge, which is connected to a clock block, which triggers the subsystem every cycle. This method allows the equation to get an updated state of the vehicle, battery and engine based on the period of the clock. These equations have two changes consistent across all modes. First, only the current into battery state that is an input into the equation is added to the current that is output from the generator in the prediction subsystem. Second, the SOC is normally calculated using the following equation [1]:
+div align="center"
 
 $\SOC(t)=SOC(t_i)+\frac{1}{Cap_{Ah}\,3600} \int_{t_1}^{t} I(t)\eta_{bat}(SOC,T,\operatorname{sign}(I(t)))\,dt$
-
+</div>
 Here, the initial SOC was replaced with the SOC input into the block, which is updated every trigger of the subsystem. The current flow used to calculate the predicted SOC is the current going into the battery added to the current flowing from the generator based on the engine operation mode.
 
 In the off mode, 0 current is added since the engine is off, the SOC is calculated based off this current value and output. 0 fuel consumption rate is also passed into the output.
