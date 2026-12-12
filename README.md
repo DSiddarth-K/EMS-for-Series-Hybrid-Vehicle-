@@ -160,11 +160,11 @@ The engine contains 4 modes that it can operate in, which are calculated in this
 Each of the engine modes has a separate calculation. The cranking mode block has the cranking enable and cranking enable from the previous time step as input and the engine torque and speed output. The cranking block implements the following equations [1]:
 <div align="center">
     
-$\tau_{crank} = J_{eng}\frac{d\omega}{dt} + \tau_{acess} + \tau_{cct} \tag{1}$
+$\tau_{crank} = J_{eng}\frac{d\omega}{dt} + \tau_{acess} + \tau_{cct}$
 <br>
-$\omega_{eng} = \frac{1}{J_{eng}}\int (\tau_{starter} - \tau_{acess} - \tau_{cct})\,dt \tag{2}$
+$\omega_{eng} = \frac{1}{J_{eng}}\int (\tau_{starter} - \tau_{acess} - \tau_{cct})\,dt$
 <br>
-$\tau_{cct} = \alpha_1(T)d\cdot\delta(t) + \alpha_2(T)sgn(\omega) + \alpha_3(T)\left(\frac{\omega_{eng}}{\omega_{eng,max}}\right) + \alpha_4(T)\left(\frac{\omega_{eng}}{\omega_{eng,max}}\right)^2 \tag{3}$
+$\tau_{cct} = \alpha_1(T)d\cdot\delta(t) + \alpha_2(T)sgn(\omega) + \alpha_3(T)\left(\frac{\omega_{eng}}{\omega_{eng,max}}\right) + \alpha_4(T)\left(\frac{\omega_{eng}}{\omega_{eng,max}}\right)^2$
 <br>
 </div>
 The model required implementing the integrators that were reset by the mode enable. The Dirac function was implemented by only passing the product of α_1(T)*d* to the rest of the function if the speed was below some threshold. The output of this block results in an engine speed that increases until the Engine Fired Speed threshold is met, starting at 0 while outputting a negative torque. The negative torque will get passed as a negative current from the generator into the current sum block; since the current from the generator is subtracted from this block, the negative torque will result in the engine requesting power from the battery to crank the engine.
@@ -176,13 +176,13 @@ The engine off block simple outputs 0 torque and 0 speed.
 The engine on block implements the following equations to output the torque and speed at the chosen operating point while accounting for engine losses [1]:
 <div align="center">
 
-$\tau_{access}=\frac{P_{access}}{\omega_{eng}}          \tag{4}$
+$\tau_{access}=\frac{P_{access}}{\omega_{eng}}$
 
-$\tau_a=J_{eng}\frac{d\omega}{dt} \tag{5}$
+$\tau_a=J_{eng}\frac{d\omega}{dt}$
 
-$\tau_{gen'd}=\tau_{demand}+\tau_{access}+\tau_{access}+\tau_a \tag{6}$
+$\tau_{gen'd}=\tau_{demand}+\tau_{access}+\tau_{access}+\tau_a}$
 
-$\tau_{gen'd}\leq \max(trq_{eng})=f(\omega) \tag{7}$
+$\tau_{gen'd}\leq \max(trq_{eng})=f(\omega)}$
 
 </div>
 The closed throttle torque is calculated in the same way as in the cranking block. The Pacess is 500W, listed as part of the engine specifications in [1]. The LUT formed from Fig 3.B.2 is used to compare the generated torque to the max torque to select the engine on output torque. The speed is directly passed through.
@@ -240,15 +240,16 @@ In the on-mode prediction, both the cranking and engine on torque and speed valu
 ### F. Cost Function
 
 The following is the cost function used to select the mode:
+<div align="center">
+    
+$\min(C_{off},C_{on},C_{idle})$
 
-$\min(C_{off},C_{on},C_{idle}) \tag{9}$
+$\C_x=soc_x\alpha_1+fuel_x\alpha_2$
 
-$C_x=soc_x\alpha_1+fuel_x\alpha_2 \tag{10}$
+$\SOC_x=(ref_{SOC}-SOC(k+1)_x)^2$
 
-$SOC_x=(ref_{SOC}-SOC(k+1)_x)^2 \tag{11}$
-
-$fuel_x=(ref_{fuel}-fuel(k+1)_x)^2 \tag{12}$
-
+$\fuel_x=(ref_{fuel}-fuel(k+1)_x)^2$
+</div>
 where x is the off, on or idle engine mode and α1 and α2 are cost function weights that can help shape the behavior of the controller as desired. Eq. 9 will output 1, 2 or 3 based on which mode has the lowest cost. Before this is fed into the engine, logic is applied for realistic function of the engine. When ON-mode is selected by the MPC controller, the controller first checks if the engine speed is above the threshold, sending a crank command if it is not. If the MPC is sending an idle command, it again ensures the engine is cranked. Off mode is passed if neither of these conditions are true.
 
 ## IV. Model Testing
