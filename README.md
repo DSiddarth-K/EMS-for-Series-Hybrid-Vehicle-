@@ -180,9 +180,9 @@ $\tau_{access}=\frac{P_{access}}{\omega_{eng}}$
 
 $\tau_a=J_{eng}\frac{d\omega}{dt}$
 
-$\tau_{gen'd}=\tau_{demand}+\tau_{access}+\tau_{access}+\tau_a}$
+$\tau_{gen'd}=\tau_{demand}+\tau_{access}+\tau_{access}+\tau_a$
 
-$\tau_{gen'd}\leq \max(trq_{eng})=f(\omega)}$
+$\tau_{gen'd}\leq \max(trq_{eng})=f(\omega)$
 
 </div>
 The closed throttle torque is calculated in the same way as in the cranking block. The Pacess is 500W, listed as part of the engine specifications in [1]. The LUT formed from Fig 3.B.2 is used to compare the generated torque to the max torque to select the engine on output torque. The speed is directly passed through.
