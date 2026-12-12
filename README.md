@@ -310,8 +310,6 @@ As expected, when the hybrid engine does not turn on, the SOC is not managed wel
 <img width="1130" height="746" alt="rule based" src="https://github.com/user-attachments/assets/7b63674c-d2fd-4b60-b665-d831e02c49e1" />
     
 *Fig. 4.B.1 Rule Based Control of SOC with 61 and 59 CD-CS Thresholds*
-
-
 </div>
 With a rule-based controller, the SOC is managed between the band described by the CD-CS thresholds, which verifies the functionality of the controller.
 
@@ -321,8 +319,6 @@ With a rule-based controller, the SOC is managed between the band described by t
 <img width="1130" height="746" alt="mpc" src="https://github.com/user-attachments/assets/a0d68521-75e5-4247-abf8-2015cda1c977" />
 
 *Fig. 4.C.1 MPC Control of SOC reference of 60, α1 = 1 and α2 = 0*
-
-    
 </div>
 With the MPC controller, the SOC is managed very well, closely to the reference.
 
@@ -330,8 +326,6 @@ With the MPC controller, the SOC is managed very well, closely to the reference.
 <img width="1153" height="746" alt="enginespeedmpc" src="https://github.com/user-attachments/assets/2d1facd5-6d1c-4e46-8132-b1719155e8f8" />
 
 *Fig. 4.C.2 Engine Speed of MPC Controlled Engine*
-
-
 </div>
 
 This shows the engine being turned on, off and idled based on the MPC controller. These simulations confirm the hybrid engine and controllers are working as expected. The study will be performed with the SOC starting at the reference level, so less SOC correction will be required. Different parameters will be tested to compare the effect on the SOC error and fuel consumption.
@@ -451,35 +445,35 @@ The tests above were performed with a clock period of 2. Since the clock block i
 <div align="center">
 <table>
     <tr>
-        <td>
+        <td align="center>
 <img width="1130" height="746" alt="test 8_soc" src="https://github.com/user-attachments/assets/43470572-c372-41ea-bd89-9f5fd1e19c5f" />
     
 *Fig. 5.A.15 Test 8, MPC α1 = 4000 and α2 = 0.02 with period = 1*
 </td>
-<td>
+<td align="center>
 <img width="1153" height="746" alt="test8_engspeed" src="https://github.com/user-attachments/assets/a3cf89af-3cc8-4623-af30-6792be268f62" />
 
 *Fig. 5.A.16 Test 8, MPC α1 = 4000 and α2 = 0.02 with period 1*
 </td>
 </tr>
 <tr>
-    <td>
+    <td align="center>
 <img width="1130" height="746" alt="test9_soc" src="https://github.com/user-attachments/assets/a123123c-3464-4197-8ef7-d24600a8a6f5" />
 
 *Fig. 5.A.17 Test 9, MPC α1 = 2000 and α2 = 0.0 with period = 1*
 </td>
-<td>
+<td align="center>
 <img width="1153" height="746" alt="test9_engspeed" src="https://github.com/user-attachments/assets/8550c2c8-b22a-430f-977b-ae25d351ace5" />
 
 *Fig. 5.A.18 Test 9, MPC α1 = 2000 and α2 = 0.00 with period = 1*
 </td>
 </tr>
-<td>
+<td align="center>
 <img width="1130" height="746" alt="Test11_SOC" src="https://github.com/user-attachments/assets/1537094b-93e6-49a1-b937-35a3f2a06752" />
 
 *Fig. 5.A.21 Test 11, MPC α1 = 2000 and α2 = 0.0 with period = 10*
 </td>
-<td>
+<td align="center>
 <img width="1153" height="746" alt="test11_engspeed" src="https://github.com/user-attachments/assets/9f47550d-52d7-48a0-8371-7cd3b2ce3783" />
 
 *Fig. 5.A.22 Test 11, MPC α1 = 2000 and α2 = 0.0 with period = 10*
