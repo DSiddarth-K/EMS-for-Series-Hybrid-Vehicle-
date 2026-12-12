@@ -340,33 +340,32 @@ This shows the engine being turned on, off and idled based on the MPC controller
 
 The chosen reference value for SOC will be 30 to replicate a practical vehicle operation that is using the battery before turning on the engine.
 <div align="center">
+<table>
+<tr>
+<td align="center">
 <img width="1130" height="746" alt="Test1_3525" src="https://github.com/user-attachments/assets/92edf8aa-6ad5-47bc-82c9-28ced312a2e4" />
     
 *Fig. 5.A.1 Test 1, CD-CS Threshold 35,25*
-
-    
-</div>
-<div align="center">
+</td>
+<td>
 <img width="1153" height="746" alt="Test1_3525_engspd" src="https://github.com/user-attachments/assets/a9f78ea9-93bd-4ff5-8ac1-f03a3e824ec7" />
     
 *Fig. 5.A.2 Test 1, Engine Speed*
-
-    
-</div>
-<div align="center">
+</td>    
+<tr>
+    <td>
 <img width="1130" height="746" alt="test1_3129" src="https://github.com/user-attachments/assets/0a8f0d0a-eae3-4c14-9501-0296f786ee88" />
     
 *Fig. 5.A.3 Test 2, CD-CS Threshold 31,29*
-
-    
-</div>
-<div align="center">
+    </td>
+<td>
 <img width="1153" height="746" alt="test1_3129_engspd" src="https://github.com/user-attachments/assets/83bca4a3-4626-48d1-aef5-316884eae96f" />
     
 *Fig. 5.A.4 Test 2, Engine Speed*
 
-    
-</div>
+</td>
+</tr>
+</table>
 Test 1 uses the CD-CS Controller with a CD threshold at 35 and CD threshold of 25. The engine fires only three times but is on for longer to charge the SOC up by 10%. Test 2 uses the same controller but with a narrower band at CD threshold of 31 and a CS threshold of 29. The narrower band results in the engine firing more often for shorter periods.
 <div align="center">
 <table>
