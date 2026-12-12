@@ -190,9 +190,10 @@ The closed throttle torque is calculated in the same way as in the cranking bloc
 ### C. Fuel Consumption Calculation
 
 The fuel consumption calculation [1] uses the output of the engine efficiency LUT, getting a fuel consumption rate in g/kWh.
+<div align="center">
 
 $\frac{L}{100km} = \frac{\int \frac{g}{kW}\frac{VI}{3600}}{\rho\cdot\int v} \tag{7}$
-
+</div>
 This calculation is done at the end of the simulation to solve the fuel consumption in L/100km.
 
 ### D. Rule Based Controller
