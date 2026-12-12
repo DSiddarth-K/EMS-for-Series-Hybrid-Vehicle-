@@ -229,7 +229,7 @@ The following structure is used to calculate the predicted SOC and fuel consumpt
 These blocks are all triggered subsystems on a rising edge, which is connected to a clock block, which triggers the subsystem every cycle. This method allows the equation to get an updated state of the vehicle, battery and engine based on the period of the clock. These equations have two changes consistent across all modes. First, only the current into battery state that is an input into the equation is added to the current that is output from the generator in the prediction subsystem. Second, the SOC is normally calculated using the following equation [1]:
 <div align="center">
 
-$\SOC(t)=SOC(t_i)+\frac{1}{Cap_{Ah}\,3600} \int_{t_1}^{t} I(t)\eta_{bat}(SOC,T,\operatorname{sign}(I(t)))\,dt$
+$\SOC(t)=SOC(t_i)+\frac{1}{Cap_{Ah}\,3600} \int_{t_1}^{t} I(t)\eta_{bat}(SOC,T,\mathrm{sign}(I(t)))\,dt$
 </div>
 Here, the initial SOC was replaced with the SOC input into the block, which is updated every trigger of the subsystem. The current flow used to calculate the predicted SOC is the current going into the battery added to the current flowing from the generator based on the engine operation mode.
 
@@ -407,35 +407,35 @@ The tests above were performed with a clock period of 2. Since the clock block i
 <div align="center">
 <table>
 <tr>
-<td align="center>
+<td align="center">
 <img width="1130" height="746" alt="test 8_soc" src="https://github.com/user-attachments/assets/43470572-c372-41ea-bd89-9f5fd1e19c5f" />
     
 *Fig. 5.A.15 Test 8, MPC α1 = 4000 and α2 = 0.02 with period = 1*
 </td>
-<td align="center>
+<td align="center">
 <img width="1153" height="746" alt="test8_engspeed" src="https://github.com/user-attachments/assets/a3cf89af-3cc8-4623-af30-6792be268f62" />
 
 *Fig. 5.A.16 Test 8, MPC α1 = 4000 and α2 = 0.02 with period 1*
 </td>
 </tr>
 <tr>
-<td align="center>
+<td align="center">
 <img width="1130" height="746" alt="test9_soc" src="https://github.com/user-attachments/assets/a123123c-3464-4197-8ef7-d24600a8a6f5" />
 
 *Fig. 5.A.17 Test 9, MPC α1 = 2000 and α2 = 0.0 with period = 1*
 </td>
-<td align="center>
+<td align="center">
 <img width="1153" height="746" alt="test9_engspeed" src="https://github.com/user-attachments/assets/8550c2c8-b22a-430f-977b-ae25d351ace5" />
 
 *Fig. 5.A.18 Test 9, MPC α1 = 2000 and α2 = 0.00 with period = 1*
 </td>
 </tr>
-<td align="center>
+<td align="center">
 <img width="1130" height="746" alt="Test11_SOC" src="https://github.com/user-attachments/assets/1537094b-93e6-49a1-b937-35a3f2a06752" />
 
 *Fig. 5.A.21 Test 11, MPC α1 = 2000 and α2 = 0.0 with period = 10*
 </td>
-<td align="center>
+<td align="center">
 <img width="1153" height="746" alt="test11_engspeed" src="https://github.com/user-attachments/assets/9f47550d-52d7-48a0-8371-7cd3b2ce3783" />
 
 *Fig. 5.A.22 Test 11, MPC α1 = 2000 and α2 = 0.0 with period = 10*
