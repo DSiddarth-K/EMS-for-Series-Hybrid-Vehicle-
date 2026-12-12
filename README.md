@@ -228,7 +228,7 @@ The following structure is used to calculate the predicted SOC and fuel consumpt
 
 These blocks are all triggered subsystems on a rising edge, which is connected to a clock block, which triggers the subsystem every cycle. This method allows the equation to get an updated state of the vehicle, battery and engine based on the period of the clock. These equations have two changes consistent across all modes. First, only the current into battery state that is an input into the equation is added to the current that is output from the generator in the prediction subsystem. Second, the SOC is normally calculated using the following equation [1]:
 
-$ SOC(t)=SOC(t_i)+\frac{1}{Cap_{Ah}\,3600} \int_{t_1}^{t} I(t)\eta_{bat}(SOC,T,\operatorname{sign}(I(t)))\,dt \tag{8}$
+$\SOC(t)=SOC(t_i)+\frac{1}{Cap_{Ah}\,3600} \int_{t_1}^{t} I(t)\eta_{bat}(SOC,T,\operatorname{sign}(I(t)))\,dt$
 
 Here, the initial SOC was replaced with the SOC input into the block, which is updated every trigger of the subsystem. The current flow used to calculate the predicted SOC is the current going into the battery added to the current flowing from the generator based on the engine operation mode.
 
@@ -245,11 +245,11 @@ The following is the cost function used to select the mode:
     
 $\min(C_{off},C_{on},C_{idle})$
 
-$\C_x=soc_x\alpha_1+fuel_x\alpha_2$
+$C_x=soc_x\alpha_1+fuel_x\alpha_2$
 
-$\SOC_x=(ref_{SOC}-SOC(k+1)_x)^2$
+$SOC_x=(ref_{SOC}-SOC(k+1)_x)^2$
 
-$\fuel_x=(ref_{fuel}-fuel(k+1)_x)^2$
+$fuel_x=(ref_{fuel}-fuel(k+1)_x)^2$
 </div>
 where x is the off, on or idle engine mode and α1 and α2 are cost function weights that can help shape the behavior of the controller as desired. Eq. 9 will output 1, 2 or 3 based on which mode has the lowest cost. Before this is fed into the engine, logic is applied for realistic function of the engine. When ON-mode is selected by the MPC controller, the controller first checks if the engine speed is above the threshold, sending a crank command if it is not. If the MPC is sending an idle command, it again ensures the engine is cranked. Off mode is passed if neither of these conditions are true.
 
