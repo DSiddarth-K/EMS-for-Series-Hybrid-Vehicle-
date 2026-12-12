@@ -167,7 +167,7 @@ $\omega_{eng} = \frac{1}{J_{eng}}\int (\tau_{starter} - \tau_{acess} - \tau_{cct
 $\tau_{cct} = \alpha_1(T)d\cdot\delta(t) + \alpha_2(T)sgn(\omega) + \alpha_3(T)\left(\frac{\omega_{eng}}{\omega_{eng,max}}\right) + \alpha_4(T)\left(\frac{\omega_{eng}}{\omega_{eng,max}}\right)^2$
 <br>
 </div>
-The model required implementing the integrators that were reset by the mode enable. The Dirac function was implemented by only passing the product of α_1(T)*d* to the rest of the function if the speed was below some threshold. The output of this block results in an engine speed that increases until the Engine Fired Speed threshold is met, starting at 0 while outputting a negative torque. The negative torque will get passed as a negative current from the generator into the current sum block; since the current from the generator is subtracted from this block, the negative torque will result in the engine requesting power from the battery to crank the engine.
+The model required implementing the integrators that were reset by the mode enable. The Dirac function was implemented by only passing the product of $α_1(T)*d*$ to the rest of the function if the speed was below some threshold. The output of this block results in an engine speed that increases until the Engine Fired Speed threshold is met, starting at 0 while outputting a negative torque. The negative torque will get passed as a negative current from the generator into the current sum block; since the current from the generator is subtracted from this block, the negative torque will result in the engine requesting power from the battery to crank the engine.
 
 The engine governor was implemented in the engine model, but caused issues in the controller equation, as a result the choice to output a constant torque and speed was made. The chosen idle operating point is at 600 rpm which will output a maximum torque of 60Nm based on the max torque speed of the engine, this was a relatively efficient point at the lower speeds of the engine. This gets sent as a positive torque that is captured by the motor which sends a positive current into current leaving battery sum block as a negative as the current is flowing into the battery.
 
@@ -229,7 +229,7 @@ The following structure is used to calculate the predicted SOC and fuel consumpt
 These blocks are all triggered subsystems on a rising edge, which is connected to a clock block, which triggers the subsystem every cycle. This method allows the equation to get an updated state of the vehicle, battery and engine based on the period of the clock. These equations have two changes consistent across all modes. First, only the current into battery state that is an input into the equation is added to the current that is output from the generator in the prediction subsystem. Second, the SOC is normally calculated using the following equation [1]:
 <div align="center">
 
-$\SOC(t)=SOC(t_i)+\frac{1}{Cap_{Ah}\,3600} \int_{t_1}^{t} I(t)\eta_{bat}(SOC,T,\mathrm{sign}(I(t)))\,dt$
+$SOC(t)=SOC(t_i)+\frac{1}{Cap_{Ah}\,3600} \int_{t_1}^{t} I(t)\eta_{bat}(SOC,T,\mathrm{sign}(I(t)))\,dt$
 </div>
 Here, the initial SOC was replaced with the SOC input into the block, which is updated every trigger of the subsystem. The current flow used to calculate the predicted SOC is the current going into the battery added to the current flowing from the generator based on the engine operation mode.
 
@@ -389,8 +389,10 @@ Test 1 uses the CD-CS Controller with a CD threshold at 35 and CD threshold of 2
 </tr>
 </table>
 </div>
-
+<div align="center">
+    
 **Table 5.A.1 Test Results of CD-CS and MPC Controller at Various Wights**
+</div>
 
 | Test | Net Energy Use (kWh) | Cranking Energy Consumed (kWh) | Engine Energy Generated (kWh) | Fuel Consumption (L/100km) | Fuel Consumption Corrected (L/100km) | RMSE SOC |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -443,8 +445,10 @@ The tests above were performed with a clock period of 2. Since the clock block i
 </tr>
 </table>
 </div>
-
+<div align="center">
+    
 **Table 5.A.2 Test Results of MPC Controller with Periods 1 and 10**
+</div>
 
 | Test | Net Energy Use (kWh) | Cranking Energy Consumed (kWh) | Engine Energy Generated (kWh) | Fuel Consumption (L/100km) | Fuel Consumption Corrected (L/100km) | RMSE SOC |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -462,7 +466,7 @@ The tests above were performed with a clock period of 2. Since the clock block i
 
 In the simulations, multiple test cases were compared to the base CD-CS case. The CD-CS case was tested at 2 bands, the narrower band having better fuel consumption and SOC tracking. This is attributed to the engine firing more often, but for a total of less engine run time. For paying the cost of more energy lost to cranking, fuel consumption can be reduced, and SOC tracking can be improved greatly.
 
-Comparing the CD-CS controller in test case 2 to the MPC controller with the weighting factors α1 = 2000 and α2 = 0, an improvement in SOC tracking by 0.24% is observed, and fuel consumption is also reduced by 8.4%. The cost again is paid in the cranking energy loss which is increased by a factor of 14.5. This increased energy loss is clear in the engine speed plot in Fig. 5.A.6, as a result the engine rapidly turning on and off, and occasionally idling. The improved fuel consumption from this method can be attributed to the less overshoot of the SOC reference, so the controller is turning on the engine slightly less overall, just at different points leading to the SOC not going high above the reference.
+Comparing the CD-CS controller in test case 2 to the MPC controller with the weighting factors α_1 = 2000 and α_2 = 0, an improvement in SOC tracking by 0.24% is observed, and fuel consumption is also reduced by 8.4%. The cost again is paid in the cranking energy loss which is increased by a factor of 14.5. This increased energy loss is clear in the engine speed plot in Fig. 5.A.6, as a result the engine rapidly turning on and off, and occasionally idling. The improved fuel consumption from this method can be attributed to the less overshoot of the SOC reference, so the controller is turning on the engine slightly less overall, just at different points leading to the SOC not going high above the reference.
 
 When the weighting factors are modified in test 4, there is a significant decrease in SOC tracking performance, due to the controller picking the engine off mode more than required. Changing the ratio of the weighting factors allows control of this trade off, but when error is low, the fuel consumption is never lower than that of test case 3. In the final test case 7, a 1.8% lower fuel consumption level is achieved with moderate SOC tracking error of 9.7.
 
