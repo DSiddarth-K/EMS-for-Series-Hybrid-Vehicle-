@@ -366,6 +366,7 @@ The chosen reference value for SOC will be 30 to replicate a practical vehicle o
 </td>
 </tr>
 </table>
+</div>
 Test 1 uses the CD-CS Controller with a CD threshold at 35 and CD threshold of 25. The engine fires only three times but is on for longer to charge the SOC up by 10%. Test 2 uses the same controller but with a narrower band at CD threshold of 31 and a CS threshold of 29. The narrower band results in the engine firing more often for shorter periods.
 <div align="center">
 <table>
@@ -448,29 +449,43 @@ Test 1 uses the CD-CS Controller with a CD threshold at 35 and CD threshold of 2
 The tests above were performed with a clock period of 2. Since the clock block in Simulink is high for the first half of the period, the prediction calculations are triggered every other second, and the prediction horizon is 1 second, the prediction inputs and predictions persist for that time period. If the period is decreased this could further increase the frequency of the engine turn on/off. There is a clear tradeoff between fuel consumption and SOC tracking in the test results as turning off the engine results in lower fuel consumption but worse SOC tracking.
 
 <div align="center">
+<table>
+    <tr>
+        <td>
 <img width="1130" height="746" alt="test 8_soc" src="https://github.com/user-attachments/assets/43470572-c372-41ea-bd89-9f5fd1e19c5f" />
     
 *Fig. 5.A.15 Test 8, MPC α1 = 4000 and α2 = 0.02 with period = 1*
-
+</td>
+<td>
 <img width="1153" height="746" alt="test8_engspeed" src="https://github.com/user-attachments/assets/a3cf89af-3cc8-4623-af30-6792be268f62" />
 
 *Fig. 5.A.16 Test 8, MPC α1 = 4000 and α2 = 0.02 with period 1*
-
+</td>
+</tr>
+<tr>
+    <td>
 <img width="1130" height="746" alt="test9_soc" src="https://github.com/user-attachments/assets/a123123c-3464-4197-8ef7-d24600a8a6f5" />
 
 *Fig. 5.A.17 Test 9, MPC α1 = 2000 and α2 = 0.0 with period = 1*
-
+</td>
+<td>
 <img width="1153" height="746" alt="test9_engspeed" src="https://github.com/user-attachments/assets/8550c2c8-b22a-430f-977b-ae25d351ace5" />
 
 *Fig. 5.A.18 Test 9, MPC α1 = 2000 and α2 = 0.00 with period = 1*
-
+</td>
+</tr>
+<td>
 <img width="1130" height="746" alt="Test11_SOC" src="https://github.com/user-attachments/assets/1537094b-93e6-49a1-b937-35a3f2a06752" />
 
 *Fig. 5.A.21 Test 11, MPC α1 = 2000 and α2 = 0.0 with period = 10*
-
+</td>
+<td>
 <img width="1153" height="746" alt="test11_engspeed" src="https://github.com/user-attachments/assets/9f47550d-52d7-48a0-8371-7cd3b2ce3783" />
 
 *Fig. 5.A.22 Test 11, MPC α1 = 2000 and α2 = 0.0 with period = 10*
+</td>
+</tr>
+</table>
 </div>
 
 **Table 5.A.2 Test Results of MPC Controller with Periods 1 and 10**
