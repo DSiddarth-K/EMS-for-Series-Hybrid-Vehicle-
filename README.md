@@ -158,23 +158,13 @@ The engine contains 4 modes that it can operate in, which are calculated in this
 *Fig. 3.B.4 Engine Op Inputs and Outputs*
 
 Each of the engine modes has a separate calculation. The cranking mode block has the cranking enable and cranking enable from the previous time step as input and the engine torque and speed output. The cranking block implements the following equations [1]:
-
+<div align="center">
 $\tau_{crank} = J_{eng}\frac{d\omega}{dt} + \tau_{acess} + \tau_{cct}$
 
-$$
-\omega_{eng} = \frac{1}{J_{eng}}
-\int (\tau_{starter} - \tau_{acess} - \tau_{cct})\,dt
-\tag{2}
-$$
+$\omega_{eng} = \frac{1}{J_{eng}}\int (\tau_{starter} - \tau_{acess} - \tau_{cct})\,dt$
 
-$$
-\tau_{cct} = \alpha_1(T)d\cdot\delta(t)
-+ \alpha_2(T)sgn(\omega)
-+ \alpha_3(T)\left(\frac{\omega_{eng}}{\omega_{eng,max}}\right)
-+ \alpha_4(T)\left(\frac{\omega_{eng}}{\omega_{eng,max}}\right)^2
-\tag{3}
-$$
-
+$\tau_{cct} = \alpha_1(T)d\cdot\delta(t) + \alpha_2(T)sgn(\omega) + \alpha_3(T)\left(\frac{\omega_{eng}}{\omega_{eng,max}}\right) + \alpha_4(T)\left(\frac{\omega_{eng}}{\omega_{eng,max}}\right)^2$
+</div>
 The model required implementing the integrators that were reset by the mode enable. The Dirac function was implemented by only passing the product of α1(T)d to the rest of the function if the speed was below some threshold. The output of this block results in an engine speed that increases until the Engine Fired Speed threshold is met, starting at 0 while outputting a negative torque. The negative torque will get passed as a negative current from the generator into the current sum block; since the current from the generator is subtracted from this block, the negative torque will result in the engine requesting power from the battery to crank the engine.
 
 The engine governor was implemented in the engine model, but caused issues in the controller equation, as a result the choice to output a constant torque and speed was made. The chosen idle operating point is at 600 rpm which will output a maximum torque of 60Nm based on the max torque speed of the engine, this was a relatively efficient point at the lower speeds of the engine. This gets sent as a positive torque that is captured by the motor which sends a positive current into current leaving battery sum block as a negative as the current is flowing into the battery.
