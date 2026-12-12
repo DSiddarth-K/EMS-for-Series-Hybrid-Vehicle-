@@ -159,22 +159,26 @@ The engine contains 4 modes that it can operate in, which are calculated in this
 
 Each of the engine modes has a separate calculation. The cranking mode block has the cranking enable and cranking enable from the previous time step as input and the engine torque and speed output. The cranking block implements the following equations [1]:
 
-\[
-\tau_{crank}=J_{eng}\frac{d\omega}{dt}+\tau_{access}+\tau_{cct}
+$$
+\tau_{crank} = J_{eng}\frac{d\omega}{dt}
++ \tau_{access} + \tau_{cct}
 \tag{1}
-\]
+$$
 
-\[
-\omega_{eng}=\frac{1}{J_{eng}}\int(\tau_{starter}-\tau_{access}-\tau_{cct})\,dt
+$$
+\omega_{eng} = \frac{1}{J_{eng}}
+\int \left(\tau_{starter} - \tau_{access} - \tau_{cct}\right)\,dt
 \tag{2}
-\]
+$$
 
-\[
-\tau_{cct}=\alpha_1(T)d\cdot\delta(t)+\alpha_2(T)\operatorname{sgn}(\omega)
-+\alpha_3(T)\left(\frac{\omega_{eng}}{\omega_{eng,max}}\right)
-+\alpha_4(T)\left(\frac{\omega_{eng}}{\omega_{eng,max}}\right)^2
+$$
+\tau_{cct} =
+\alpha_1(T)d\cdot\delta(t)
++ \alpha_2(T)\operatorname{sgn}(\omega)
++ \alpha_3(T)\left(\frac{\omega_{eng}}{\omega_{eng,max}}\right)
++ \alpha_4(T)\left(\frac{\omega_{eng}}{\omega_{eng,max}}\right)^2
 \tag{3}
-\]
+$$
 
 The model required implementing the integrators that were reset by the mode enable. The Dirac function was implemented by only passing the product of α1(T)d to the rest of the function if the speed was below some threshold. The output of this block results in an engine speed that increases until the Engine Fired Speed threshold is met, starting at 0 while outputting a negative torque. The negative torque will get passed as a negative current from the generator into the current sum block; since the current from the generator is subtracted from this block, the negative torque will result in the engine requesting power from the battery to crank the engine.
 
